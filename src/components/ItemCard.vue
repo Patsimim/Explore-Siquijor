@@ -1,15 +1,21 @@
 <script setup>
 import { ref } from "vue";
+import { useRouter } from "vue-router";
 
 const props = defineProps({
+  item: {
+    type: Object,
+    required: true,
+  },
   cardType: {
     type: String,
     default: "event",
   },
 });
 
+const router = useRouter();
 const loading = ref(false);
-const selection = 0;
+const selection = ref(0);
 
 function showComponent(name) {
   let components = [];
@@ -21,6 +27,9 @@ function showComponent(name) {
     case "hotels":
       components = ["ratings"];
       break;
+    case "events":
+      components = ["ratings"];
+      break;
     default:
       components = [];
       break;
@@ -28,14 +37,20 @@ function showComponent(name) {
 
   return components.includes(name);
 }
+
+const viewItem = () => {
+  router.push(`/item/${props.item.id}`);
+};
 </script>
 
 <template>
   <v-card
     :disabled="loading"
     :loading="loading"
-    class="mx-auto my-12"
+    class="mx-auto my-12 item-card"
     width="374"
+    @click="viewItem"
+    hover
   >
     <template v-slot:loader="{ isActive }">
       <v-progress-linear
@@ -109,4 +124,14 @@ function showComponent(name) {
   </v-card>
 </template>
 
-<style scoped></style>
+<style scoped>
+.item-card {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.item-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+</style>
