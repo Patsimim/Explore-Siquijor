@@ -10,47 +10,9 @@
   </v-carousel>
 
   <v-container class="full-width">
-    <!-- <v-row class="mt-6 mx-auto">
-      <v-col>
-        <v-text-field
-          placeholder="Search"
-          type="text"
-          variant="solo"
-          prepend-inner-icon="mdi-magnify"
-        ></v-text-field>
-      </v-col>
-    </v-row> -->
-
-    <v-row class="mt-6">
-      <v-col class="text-center">
-        <h1>Events</h1>
-      </v-col>
-    </v-row>
     <v-row>
-      <v-col v-for="i in eventsCount" :key="'event-' + i">
-        <item-card :item="{ id: i }" card-type="events" />
-      </v-col>
-    </v-row>
-
-    <v-row>
-      <v-col class="text-center">
-        <h1>Hotels</h1>
-      </v-col>
-    </v-row>
-    <v-row>
-      <v-col v-for="i in hotelsCount" :key="'hotel-' + i">
-        <item-card :item="{ id: i }" card-type="hotels" />
-      </v-col>
-    </v-row>
-
-    <v-row>
-      <v-col class="text-center">
-        <h1>Restaurants</h1>
-      </v-col>
-    </v-row>
-    <v-row>
-      <v-col v-for="i in restaurantsCount" :key="'restaurant-' + i">
-        <item-card :item="{ id: i }" card-type="restaurants" />
+      <v-col v-for="(event, i) in itemData.data" :key="'event-' + i">
+        <item-card :item="event" />
       </v-col>
     </v-row>
   </v-container>
@@ -58,6 +20,7 @@
 
 <script setup>
 import ItemCard from "@/components/ItemCard.vue";
+import itemData from "../data/itemData.json";
 
 const colors = [
   "indigo",
@@ -67,8 +30,4 @@ const colors = [
   "deep-purple accent-4",
 ];
 const slides = ["First", "Second", "Third", "Fourth", "Fifth"];
-
-const restaurantsCount = 8;
-const hotelsCount = 8;
-const eventsCount = 4;
 </script>

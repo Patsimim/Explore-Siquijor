@@ -1,5 +1,5 @@
 <template>
-  <v-footer height="40" app>
+  <v-footer height="40" app color="primary" absolute>
     <a
       class="d-inline-block mx-2 social-link"
       rel="noopener noreferrer"
@@ -8,10 +8,7 @@
       <span class="d-none d-sm-inline-block">{{ appName }}</span>
     </a>
 
-    <div
-      class="text-caption text-disabled"
-      style="position: absolute; right: 16px"
-    >
+    <div class="text-caption" style="position: absolute; right: 16px">
       &copy; 2016-{{ new Date().getFullYear() }}
       <span class="d-none d-sm-inline-block">{{ appName }}</span>
     </div>
