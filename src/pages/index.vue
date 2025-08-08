@@ -16,6 +16,7 @@
           placeholder="Search"
           type="text"
           variant="solo"
+          prepend-inner-icon="mdi-magnify"
         ></v-text-field>
       </v-col>
     </v-row>
@@ -27,10 +28,9 @@
         <hr />
       </v-col>
     </v-row>
-
     <v-row>
-      <v-col v-for="(event, i) in eventsCount" :key="i">
-        <item-card card-type="events" />
+      <v-col v-for="i in eventsCount" :key="'event-' + i">
+        <item-card :item="{ id: i }" card-type="events" />
       </v-col>
     </v-row>
 
@@ -41,10 +41,9 @@
         <hr />
       </v-col>
     </v-row>
-
     <v-row>
-      <v-col v-for="(hotel, i) in hotelsCount" :key="i">
-        <item-card card-type="hotels" />
+      <v-col v-for="i in hotelsCount" :key="'hotel-' + i">
+        <item-card :item="{ id: i }" card-type="hotels" />
       </v-col>
     </v-row>
 
@@ -55,16 +54,17 @@
         <hr />
       </v-col>
     </v-row>
-
     <v-row>
-      <v-col v-for="(restaurant, i) in restaurantsCount" :key="i">
-        <item-card card-type="restaurants" />
+      <v-col v-for="i in restaurantsCount" :key="'restaurant-' + i">
+        <item-card :item="{ id: i }" card-type="restaurants" />
       </v-col>
     </v-row>
   </v-container>
 </template>
 
 <script setup>
+import ItemCard from "@/components/ItemCard.vue";
+
 const colors = [
   "indigo",
   "warning",
