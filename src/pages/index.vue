@@ -10,7 +10,7 @@
   </v-carousel>
 
   <v-container class="full-width">
-    <v-row class="mt-6 mx-auto">
+    <!-- <v-row class="mt-6 mx-auto">
       <v-col>
         <v-text-field
           placeholder="Search"
@@ -19,13 +19,11 @@
           prepend-inner-icon="mdi-magnify"
         ></v-text-field>
       </v-col>
-    </v-row>
+    </v-row> -->
 
-    <v-row>
+    <v-row class="mt-6">
       <v-col class="text-center">
-        <hr />
         <h1>Events</h1>
-        <hr />
       </v-col>
     </v-row>
     <v-row>
@@ -36,9 +34,7 @@
 
     <v-row>
       <v-col class="text-center">
-        <hr />
         <h1>Hotels</h1>
-        <hr />
       </v-col>
     </v-row>
     <v-row>
@@ -49,9 +45,7 @@
 
     <v-row>
       <v-col class="text-center">
-        <hr />
         <h1>Restaurants</h1>
-        <hr />
       </v-col>
     </v-row>
     <v-row>
