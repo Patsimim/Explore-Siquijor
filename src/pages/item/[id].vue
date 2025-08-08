@@ -33,7 +33,7 @@
                     color="amber"
                     density="compact"
                     readonly
-                  ></v-rating>
+                  />
                   <span class="text-white ml-2 text-h6">
                     {{ item.rating }} / 5 ({{ item.reviewCount }} reviews)
                   </span>
@@ -101,7 +101,7 @@
                   color="amber"
                   density="comfortable"
                   readonly
-                ></v-rating>
+                />
                 <span class="ml-3 text-h6">{{ item.rating }} out of 5</span>
               </div>
               <p class="text-body-2">
@@ -119,11 +119,11 @@
             </v-card-title>
             <v-card-text>
               <iframe
-                :src="googleMapUrl"
+                :src="googleMapEmbedUrl"
                 width="100%"
-                height="250"
+                height="400"
                 style="border: 0; border-radius: 12px"
-                allowfullscreen=""
+                allowfullscreen
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
               ></iframe>
@@ -136,7 +136,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { ref } from "vue";
 import { useRouter } from "vue-router";
 
 const router = useRouter();
@@ -150,16 +150,14 @@ const item = ref({
   rating: 5,
   reviewCount: 69,
   category: "Category Example",
-  location: "Cebu City, Philippines",
+  location: "SM City Cebu, Cebu City, Philippines",
   description: "This is a sample description for preview purposes.",
 });
 
 const amenities = ["Free WiFi", "Parking Available", "Customer Service"];
 
-// const googleMapUrl = computed(() => {
-//   const locationQuery = encodeURIComponent(item.value.location);
-//   return `API key`;
-// });
+const googleMapEmbedUrl =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3926.6155228116496!2d123.91961417504669!3d10.312268789867021!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a9992e8a4f9fd5%3A0x6c64e7cce38afcb4!2sSM%20City%20Cebu!5e0!3m2!1sen!2sph!4v1733736281432!5m2!1sen!2sph";
 
 const goBack = () => {
   router.go(-1);
