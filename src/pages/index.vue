@@ -10,6 +10,17 @@
   </v-carousel>
 
   <v-container class="full-width">
+    <v-row class="mt-6 mx-auto">
+      <v-col>
+        <v-text-field
+          placeholder="Search"
+          type="text"
+          variant="solo"
+          prepend-inner-icon="mdi-magnify"
+        ></v-text-field>
+      </v-col>
+    </v-row>
+
     <v-row>
       <v-col v-for="(event, i) in itemData.data" :key="'event-' + i">
         <item-card :item="event" />
