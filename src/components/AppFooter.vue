@@ -69,7 +69,7 @@
               variant="text"
               size="small"
               class="justify-start pa-0 mb-1"
-              @click="navigateTo('/map')"
+              @click="navigateTo('/header/map-view')"
             >
               Map View
             </v-btn>

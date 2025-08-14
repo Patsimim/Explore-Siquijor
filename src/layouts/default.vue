@@ -43,7 +43,11 @@
         </v-list>
       </v-menu>
 
-      <v-btn variant="text" @click="navigateTo('/map')" class="mx-1">
+      <v-btn
+        variant="text"
+        @click="navigateTo('/header/map-view')"
+        class="mx-1"
+      >
         <v-icon icon="mdi-map" class="mr-1"></v-icon>
         Map
       </v-btn>
@@ -90,7 +94,7 @@
         <v-list-item-title>Explore</v-list-item-title>
       </v-list-item>
 
-      <v-list-item @click="navigateTo('/map')">
+      <v-list-item @click="navigateTo('/header/map-view')">
         <template v-slot:prepend>
           <v-icon>mdi-map</v-icon>
         </template>
@@ -206,13 +210,20 @@ const categories = ref([
   { label: "Bars & Pubs", value: "bars", icon: "mdi-glass-cocktail" },
   { label: "Hotels", value: "hotels", icon: "mdi-bed" },
   { label: "Attractions", value: "attractions", icon: "mdi-camera" },
-  { label: "Shopping", value: "shopping", icon: "mdi-shopping" },
   { label: "Entertainment", value: "entertainment", icon: "mdi-movie" },
-  { label: "Outdoor", value: "outdoor", icon: "mdi-tree" },
 ]);
 
-const navigateTo = (path) => {
-  router.push(path);
+const navigateTo = async (path) => {
+  try {
+    await router.push(path);
+    // console.log(
+    //   "✅ Navigation successful! New route:",
+    //   router.currentRoute.value.path
+    // );
+  } catch (error) {
+    console.error("❌ Navigation failed:", error);
+  }
+
   showMobileMenu.value = false;
 };
 
