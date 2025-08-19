@@ -43,15 +43,23 @@
         </v-list>
       </v-menu>
 
-      <v-btn variant="text" @click="navigateTo('/map')" class="mx-1">
+      <v-btn
+        variant="text"
+        @click="navigateTo('/header/map-view')"
+        class="mx-1"
+      >
         <v-icon icon="mdi-map" class="mr-1"></v-icon>
         Map
       </v-btn>
 
-      <v-btn variant="elevated" @click="navigateTo('/add-spot')" class="ml-2">
+      <v-btn variant="text" @click="navigateTo('/profile')" class="mx-1">
+        <v-icon icon="mdi-account" class="mr-1"></v-icon>
+      </v-btn>
+
+      <!-- <v-btn variant="elevated" @click="navigateTo('/add-spot')" class="ml-2">
         <v-icon icon="mdi-plus" class="mr-1"></v-icon>
         Add Spot
-      </v-btn>
+      </v-btn> -->
     </template>
 
     <template v-else>
@@ -90,7 +98,7 @@
         <v-list-item-title>Explore</v-list-item-title>
       </v-list-item>
 
-      <v-list-item @click="navigateTo('/map')">
+      <v-list-item @click="navigateTo('/header/map-view')">
         <template v-slot:prepend>
           <v-icon>mdi-map</v-icon>
         </template>
@@ -135,12 +143,12 @@
           <v-list-item-title>My Reviews</v-list-item-title>
         </v-list-item>
 
-        <v-list-item @click="navigateTo('/add-spot')">
+        <!-- <v-list-item @click="navigateTo('/add-spot')">
           <template v-slot:prepend>
             <v-icon>mdi-plus</v-icon>
           </template>
           <v-list-item-title>Add Spot</v-list-item-title>
-        </v-list-item>
+        </v-list-item> -->
 
         <v-divider></v-divider>
         <v-list-item @click="logout">
@@ -206,13 +214,20 @@ const categories = ref([
   { label: "Bars & Pubs", value: "bars", icon: "mdi-glass-cocktail" },
   { label: "Hotels", value: "hotels", icon: "mdi-bed" },
   { label: "Attractions", value: "attractions", icon: "mdi-camera" },
-  { label: "Shopping", value: "shopping", icon: "mdi-shopping" },
   { label: "Entertainment", value: "entertainment", icon: "mdi-movie" },
-  { label: "Outdoor", value: "outdoor", icon: "mdi-tree" },
 ]);
 
-const navigateTo = (path) => {
-  router.push(path);
+const navigateTo = async (path) => {
+  try {
+    await router.push(path);
+    // console.log(
+    //   "✅ Navigation successful! New route:",
+    //   router.currentRoute.value.path
+    // );
+  } catch (error) {
+    console.error("❌ Navigation failed:", error);
+  }
+
   showMobileMenu.value = false;
 };
 

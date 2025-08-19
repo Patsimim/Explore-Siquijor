@@ -10,7 +10,9 @@
     "lint": "eslint . --fix"
   },
   "dependencies": {
+    "@googlemaps/js-api-loader": "^1.16.10",
     "@mdi/font": "7.4.47",
+    "leaflet": "^1.9.4",
     "roboto-fontface": "*",
     "vue": "^3.4.31",
     "vuetify": "^3.6.14"
