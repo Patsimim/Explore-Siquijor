@@ -317,7 +317,7 @@
           <v-btn icon @click="allPhotosDialog = false">
             <v-icon>mdi-close</v-icon>
           </v-btn>
-          <v-toolbar-title>All Visitor Photos</v-toolbar-title>
+          <v-toolbar-title>All</v-toolbar-title>
         </v-toolbar>
 
         <v-container fluid>
