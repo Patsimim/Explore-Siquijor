@@ -11,6 +11,7 @@
             Discover the mystical island of Siquijor - your guide to hidden
             beaches, enchanting waterfalls, and authentic local experiences.
           </p>
+          <p class="text-body-2 mb-3">Share your experience!</p>
           <div class="d-flex">
             <v-btn
               icon

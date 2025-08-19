@@ -52,10 +52,14 @@
         Map
       </v-btn>
 
-      <v-btn variant="elevated" @click="navigateTo('/add-spot')" class="ml-2">
+      <v-btn variant="text" @click="navigateTo('/profile')" class="mx-1">
+        <v-icon icon="mdi-account" class="mr-1"></v-icon>
+      </v-btn>
+
+      <!-- <v-btn variant="elevated" @click="navigateTo('/add-spot')" class="ml-2">
         <v-icon icon="mdi-plus" class="mr-1"></v-icon>
         Add Spot
-      </v-btn>
+      </v-btn> -->
     </template>
 
     <template v-else>
@@ -139,12 +143,12 @@
           <v-list-item-title>My Reviews</v-list-item-title>
         </v-list-item>
 
-        <v-list-item @click="navigateTo('/add-spot')">
+        <!-- <v-list-item @click="navigateTo('/add-spot')">
           <template v-slot:prepend>
             <v-icon>mdi-plus</v-icon>
           </template>
           <v-list-item-title>Add Spot</v-list-item-title>
-        </v-list-item>
+        </v-list-item> -->
 
         <v-divider></v-divider>
         <v-list-item @click="logout">
