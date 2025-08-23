@@ -62,7 +62,7 @@
               variant="text"
               size="small"
               class="justify-start pa-0 mb-1"
-              @click="navigateTo('/explore')"
+              @click="navigateTo('/explore/explore')"
             >
               All Spots
             </v-btn>

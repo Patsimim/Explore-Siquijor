@@ -16,7 +16,11 @@
         Home
       </v-btn>
 
-      <v-btn variant="text" @click="navigateTo('/explore')" class="mx-1">
+      <v-btn
+        variant="text"
+        @click="navigateTo('/explore/explore')"
+        class="mx-1"
+      >
         <v-icon icon="mdi-compass" class="mr-1"></v-icon>
         Explore
       </v-btn>
@@ -91,7 +95,7 @@
         <v-list-item-title>Home</v-list-item-title>
       </v-list-item>
 
-      <v-list-item @click="navigateTo('/explore')">
+      <v-list-item @click="navigateTo('/explore/explore')">
         <template v-slot:prepend>
           <v-icon>mdi-compass</v-icon>
         </template>
