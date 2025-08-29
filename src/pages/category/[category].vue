@@ -1,6 +1,5 @@
 <template>
   <v-container fluid class="categories-page">
-    <!-- Search Header -->
     <v-row class="mb-6">
       <v-col cols="12">
         <v-card class="search-header" elevation="4">
@@ -14,7 +13,7 @@
               </p>
             </div>
 
-            <v-text-field
+            <!-- <v-text-field
               v-model="searchQuery"
               placeholder="Search for places, restaurants, activities..."
               prepend-inner-icon="mdi-magnify"
@@ -24,8 +23,8 @@
               clearable
               @input="handleSearch"
               @keyup.enter="performSearch"
-            >
-              <template #append>
+            > -->
+            <!-- <template #append>
                 <v-btn
                   color="primary"
                   variant="flat"
@@ -35,13 +34,12 @@
                   Search
                 </v-btn>
               </template>
-            </v-text-field>
+            </v-text-field> -->
           </v-card-text>
         </v-card>
       </v-col>
     </v-row>
 
-    <!-- Show Search Results if searching -->
     <div v-if="isSearching && searchResults.length > 0">
       <v-row class="mb-4">
         <v-col cols="12">
@@ -73,7 +71,18 @@
       <v-divider class="mb-6" />
     </div>
 
-    <!-- Category View (when no specific category selected) -->
+    <div v-if="isSearching && searchResults.length === 0 && searchQuery">
+      <v-row class="mb-6">
+        <v-col cols="12" class="text-center py-8">
+          <v-icon size="80" color="grey-lighten-2">mdi-magnify</v-icon>
+          <h3 class="text-h5 text-grey mt-4 mb-2">No results found</h3>
+          <p class="text-body-1 text-grey">
+            Try different keywords or browse categories below.
+          </p>
+        </v-col>
+      </v-row>
+    </div>
+
     <div v-if="!selectedCategory">
       <v-row class="mb-4">
         <v-col cols="12">
@@ -101,9 +110,7 @@
           >
             <v-img :src="category.image" height="180" cover>
               <div class="category-overlay">
-                <div class="category-icon">
-                  {{ category.emoji }}
-                </div>
+                <div class="category-icon"></div>
                 <div class="category-count">{{ category.count }} places</div>
               </div>
             </v-img>
@@ -116,9 +123,7 @@
       </v-row>
     </div>
 
-    <!-- Category Results View (when category selected) -->
     <div v-else>
-      <!-- Category Header -->
       <v-row class="mb-6">
         <v-col cols="12">
           <v-card class="category-header" elevation="6">
@@ -137,6 +142,7 @@
                       <v-icon>mdi-arrow-left</v-icon>
                     </v-btn>
                     <div>
+                      <div class="category-emoji mb-2"></div>
                       <h1 class="text-h3 font-weight-bold text-white mb-2">
                         {{ selectedCategory.name }}
                       </h1>
@@ -152,7 +158,6 @@
         </v-col>
       </v-row>
 
-      <!-- Subcategories (if available) -->
       <v-row v-if="selectedCategory.subcategories" class="mb-6">
         <v-col cols="12">
           <h3 class="text-h6 font-weight-bold text-primary mb-3">
@@ -176,7 +181,6 @@
         </v-col>
       </v-row>
 
-      <!-- Filters & Sorting -->
       <v-row class="mb-6">
         <v-col cols="12">
           <v-card class="filters-card" elevation="2">
@@ -232,8 +236,7 @@
         </v-col>
       </v-row>
 
-      <!-- Results Grid -->
-      <v-row>
+      <v-row v-if="paginatedPlaces.length > 0">
         <v-col
           v-for="place in paginatedPlaces"
           :key="'place-' + place.id"
@@ -246,7 +249,6 @@
         </v-col>
       </v-row>
 
-      <!-- No Results -->
       <v-row v-if="filteredPlaces.length === 0">
         <v-col cols="12" class="text-center py-8">
           <v-icon size="80" color="grey-lighten-2">mdi-map-search</v-icon>
@@ -257,7 +259,6 @@
         </v-col>
       </v-row>
 
-      <!-- Pagination -->
       <v-row v-if="filteredPlaces.length > placesPerPage" class="mt-6">
         <v-col cols="12" class="d-flex justify-center">
           <v-pagination
@@ -270,7 +271,6 @@
       </v-row>
     </div>
 
-    <!-- Place Detail Dialog -->
     <v-dialog v-model="placeDialog" max-width="600px">
       <v-card v-if="selectedPlace">
         <v-img :src="selectedPlace.image" height="250" cover />
@@ -320,11 +320,18 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onMounted } from "vue";
+import { useRoute, useRouter } from "vue-router";
 
-// Component for place cards
 const PlaceCard = {
-  props: ["place"],
+  name: "PlaceCard",
+  props: {
+    place: {
+      type: Object,
+      required: true,
+    },
+  },
+  emits: ["click"],
   template: `
     <v-card class="place-card" elevation="4" @click="$emit('click', place)">
       <v-img :src="place.image" height="180" cover>
@@ -369,6 +376,9 @@ const PlaceCard = {
   },
 };
 
+const route = useRoute();
+const router = useRouter();
+
 // Reactive data
 const searchQuery = ref("");
 const isSearching = ref(false);
@@ -385,164 +395,218 @@ const ratingFilter = ref("all");
 const priceFilter = ref("all");
 const distanceFilter = ref("all");
 
-// Sample categories data
+// Categories data matching your navigation structure
 const categories = ref([
   {
-    name: "Beaches",
-    description: "Crystal clear waters and pristine white sand beaches",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600",
-    count: 12,
-    subcategories: ["Swimming", "Cliff Diving", "Snorkeling", "Hidden Beaches"],
-  },
-  {
-    name: "Waterfalls",
-    description: "Magnificent cascading waterfalls and natural pools",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600",
-    count: 8,
-    subcategories: ["Swimming", "Photography", "Trekking", "Natural Pools"],
-  },
-  {
-    name: "Restaurants & Cafés",
-    description: "Local delicacies and international cuisine",
-    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600",
+    name: "Restaurants",
+    value: "restaurants",
+    label: "Restaurants", // Added to match navigation
+    icon: "mdi-silverware-fork-knife",
+    description: "Local delicacies and authentic Filipino cuisine",
+    image:
+      "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&h=400&fit=crop",
     count: 25,
     subcategories: [
       "Filipino Food",
       "Seafood",
-      "Vegan",
-      "International",
-      "Coffee Shops",
+      "Local Specialties",
+      "Fine Dining",
     ],
   },
   {
-    name: "Hotels & Resorts",
+    name: "Cafes",
+    value: "cafes",
+    label: "Cafes",
+    icon: "mdi-coffee",
+    description: "Cozy coffee shops and specialty cafes",
+    image:
+      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&h=400&fit=crop",
+    count: 15,
+    subcategories: ["Coffee Shops", "Breakfast", "Desserts", "Local Brews"],
+  },
+  {
+    name: "Bars & Pubs",
+    value: "bars",
+    label: "Bars & Pubs",
+    icon: "mdi-glass-cocktail",
+    description: "Nightlife spots and beachside bars",
+    image:
+      "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&h=400&fit=crop",
+    count: 8,
+    subcategories: [
+      "Beach Bars",
+      "Cocktail Lounges",
+      "Local Bars",
+      "Live Music",
+    ],
+  },
+  {
+    name: "Hotels",
+    value: "hotels",
+    label: "Hotels",
+    icon: "mdi-bed",
     description: "Comfortable accommodations from budget to luxury",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600",
+    image:
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop",
     count: 18,
     subcategories: ["Budget", "Mid-range", "Luxury", "Beachfront", "Boutique"],
   },
   {
-    name: "Caves",
-    description: "Mysterious underground formations and cave systems",
-    image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600",
-    count: 6,
+    name: "Attractions",
+    value: "attractions",
+    label: "Attractions",
+    icon: "mdi-camera",
+    description: "Must-see destinations and natural wonders",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop",
+    count: 32,
     subcategories: [
-      "Spelunking",
-      "Underground Lakes",
-      "Rock Formations",
-      "Adventure",
+      "Beaches",
+      "Waterfalls",
+      "Caves",
+      "Viewpoints",
+      "Historical Sites",
     ],
   },
   {
-    name: "Historical & Cultural Sites",
-    description: "Rich heritage and cultural landmarks",
-    image: "https://images.unsplash.com/photo-1518684079-3c830dcef090?w=600",
-    count: 15,
-    subcategories: ["Churches", "Museums", "Heritage Houses", "Monuments"],
-  },
-  {
-    name: "Viewpoints / Sunset Spots",
-    description: "Breathtaking panoramic views and sunset locations",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600",
-    count: 10,
-    subcategories: [
-      "Mountain Views",
-      "Ocean Views",
-      "Sunset Points",
-      "Lookouts",
-    ],
+    name: "Entertainment",
+    value: "entertainment",
+    label: "Entertainment",
+    icon: "mdi-movie",
+    description: "Cultural shows and recreational activities",
+    image:
+      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=400&fit=crop",
+    count: 12,
+    subcategories: ["Cultural Shows", "Water Sports", "Tours", "Festivals"],
   },
 ]);
 
-// Sample places data
 const allPlaces = ref([
   {
     id: 1,
-    name: "Salagdoong Beach",
-    category: "Beaches",
-    subcategory: "Cliff Diving",
-    location: "Maria, Siquijor",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400",
-    rating: 4.8,
+    name: "Baha Bar",
+    category: "Restaurants",
+    subcategory: "Seafood",
+    location: "Siquijor, Siquijor",
+    image:
+      "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop",
+    rating: 4.5,
+    reviewCount: 112,
+    priceRange: "Mid",
+    distance: 1.2,
+    description:
+      "Oceanfront restaurant serving fresh seafood and local specialties with stunning sunset views.",
+  },
+  {
+    id: 2,
+    name: "Dagsa Restaurant",
+    category: "Restaurants",
+    subcategory: "Filipino Food",
+    location: "San Juan, Siquijor",
+    image:
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop",
+    rating: 4.3,
+    reviewCount: 89,
+    priceRange: "Budget",
+    distance: 2.8,
+    description:
+      "Authentic Filipino cuisine featuring traditional Siquijor dishes and fresh ingredients.",
+  },
+
+  {
+    id: 3,
+    name: "Monkey Business Cafe",
+    category: "Cafes",
+    subcategory: "Coffee Shops",
+    location: "Larena, Siquijor",
+    image:
+      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=300&fit=crop",
+    rating: 4.7,
     reviewCount: 156,
+    priceRange: "Budget",
+    distance: 3.5,
+    description:
+      "Cozy beachside cafe with excellent coffee, healthy meals, and a relaxed atmosphere.",
+  },
+  {
+    id: 4,
+    name: "Island Brew Coffee",
+    category: "Cafes",
+    subcategory: "Local Brews",
+    location: "Siquijor, Siquijor",
+    image:
+      "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&h=300&fit=crop",
+    rating: 4.4,
+    reviewCount: 67,
+    priceRange: "Budget",
+    distance: 1.8,
+    description:
+      "Local coffee roastery featuring beans from nearby islands and homemade pastries.",
+  },
+
+  {
+    id: 5,
+    name: "Coco Grove Beach Resort",
+    category: "Hotels",
+    subcategory: "Luxury",
+    location: "San Juan, Siquijor",
+    image:
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop",
+    rating: 4.6,
+    reviewCount: 203,
+    priceRange: "Premium",
+    distance: 3.8,
+    description:
+      "Luxury beachfront resort with world-class amenities, spa services, and stunning ocean views.",
+  },
+  {
+    id: 6,
+    name: "Villa Marmarine",
+    category: "Hotels",
+    subcategory: "Boutique",
+    location: "San Juan, Siquijor",
+    image:
+      "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&h=300&fit=crop",
+    rating: 4.8,
+    reviewCount: 145,
+    priceRange: "Mid",
+    distance: 4.2,
+    description:
+      "Charming boutique hotel with personalized service and beautiful garden setting.",
+  },
+
+  {
+    id: 7,
+    name: "Salagdoong Beach",
+    category: "Attractions",
+    subcategory: "Beaches",
+    location: "Maria, Siquijor",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop",
+    rating: 4.8,
+    reviewCount: 456,
     priceRange: "Free",
     distance: 2.5,
     description:
       "Beautiful beach with crystal clear waters and exciting cliff jumping opportunities.",
   },
   {
-    id: 2,
+    id: 8,
     name: "Cambugahay Falls",
-    category: "Waterfalls",
-    subcategory: "Swimming",
+    category: "Attractions",
+    subcategory: "Waterfalls",
     location: "Lazi, Siquijor",
-    image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400",
+    image:
+      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=300&fit=crop",
     rating: 4.9,
-    reviewCount: 203,
+    reviewCount: 623,
     priceRange: "Budget",
     distance: 5.2,
     description:
-      "Multi-tiered turquoise waterfalls perfect for swimming and rope swinging.",
-  },
-  {
-    id: 3,
-    name: "Coco Grove Beach Resort",
-    category: "Hotels & Resorts",
-    subcategory: "Beachfront",
-    location: "San Juan, Siquijor",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400",
-    rating: 4.6,
-    reviewCount: 89,
-    priceRange: "Premium",
-    distance: 3.8,
-    description:
-      "Luxury beachfront resort with world-class amenities and stunning ocean views.",
-  },
-  {
-    id: 4,
-    name: "Laki Beach",
-    category: "Beaches",
-    subcategory: "Hidden Beaches",
-    location: "San Juan, Siquijor",
-    image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400",
-    rating: 4.7,
-    reviewCount: 67,
-    priceRange: "Free",
-    distance: 4.1,
-    description:
-      "Secluded white sand beach with minimal crowds and pristine waters.",
-  },
-  {
-    id: 5,
-    name: "Baha Bar",
-    category: "Restaurants & Cafés",
-    subcategory: "Seafood",
-    location: "Siquijor, Siquijor",
-    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400",
-    rating: 4.5,
-    reviewCount: 112,
-    priceRange: "Mid",
-    distance: 1.2,
-    description:
-      "Oceanfront restaurant serving fresh seafood and local specialties.",
-  },
-  {
-    id: 6,
-    name: "Cantabon Cave",
-    category: "Caves",
-    subcategory: "Underground Lakes",
-    location: "Siquijor, Siquijor",
-    image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400",
-    rating: 4.3,
-    reviewCount: 78,
-    priceRange: "Budget",
-    distance: 6.5,
-    description:
-      "Underground cave system with stunning stalactite and stalagmite formations.",
+      "Multi-tiered turquoise waterfalls perfect for swimming and rope swinging adventures.",
   },
 ]);
 
-// Filter options
 const sortOptions = [
   { title: "Highest Rated", value: "rating" },
   { title: "Most Reviews", value: "reviews" },
@@ -571,14 +635,41 @@ const distanceOptions = [
   { title: "Within 10km", value: "10km" },
 ];
 
+// Initialize category based on route parameter
+onMounted(() => {
+  console.log("Component mounted");
+  console.log("Current route:", route.path);
+  console.log("Route params:", route.params);
+
+  if (route.params.category) {
+    const categoryValue = route.params.category;
+    console.log("Looking for category with value:", categoryValue);
+
+    const category = categories.value.find((c) => c.value === categoryValue);
+    console.log("Found category:", category);
+
+    if (category) {
+      selectedCategory.value = category;
+      console.log("Selected category set to:", category.name);
+    } else {
+      console.warn("Category not found:", categoryValue);
+    }
+  } else {
+    console.log("No category parameter found, showing all categories");
+  }
+});
+
 // Computed properties
 const searchResults = computed(() => {
   if (!searchQuery.value) return [];
+  const query = searchQuery.value.toLowerCase();
   return allPlaces.value.filter(
     (place) =>
-      place.name.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      place.category.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
-      place.location.toLowerCase().includes(searchQuery.value.toLowerCase())
+      place.name.toLowerCase().includes(query) ||
+      place.category.toLowerCase().includes(query) ||
+      place.subcategory?.toLowerCase().includes(query) ||
+      place.location.toLowerCase().includes(query) ||
+      place.description.toLowerCase().includes(query)
   );
 });
 
@@ -589,31 +680,26 @@ const filteredPlaces = computed(() => {
     (place) => place.category === selectedCategory.value.name
   );
 
-  // Apply subcategory filter
   if (selectedSubcategory.value !== "all") {
     places = places.filter(
       (place) => place.subcategory === selectedSubcategory.value
     );
   }
 
-  // Apply rating filter
   if (ratingFilter.value !== "all") {
     const minRating = parseFloat(ratingFilter.value.replace("+", ""));
     places = places.filter((place) => place.rating >= minRating);
   }
 
-  // Apply price filter
   if (priceFilter.value !== "all") {
     places = places.filter((place) => place.priceRange === priceFilter.value);
   }
 
-  // Apply distance filter
   if (distanceFilter.value !== "all") {
     const maxDistance = parseFloat(distanceFilter.value.replace("km", ""));
     places = places.filter((place) => place.distance <= maxDistance);
   }
 
-  // Apply sorting
   switch (sortBy.value) {
     case "rating":
       places.sort((a, b) => b.rating - a.rating);
@@ -642,17 +728,34 @@ const paginatedPlaces = computed(() => {
   return filteredPlaces.value.slice(start, end);
 });
 
-// Methods
 const selectCategory = (category) => {
+  console.log("Selecting category:", category);
   selectedCategory.value = category;
   selectedSubcategory.value = "all";
   currentPage.value = 1;
+
+  searchQuery.value = "";
+  isSearching.value = false;
+
+  router.push(`/category/${category.value}`);
 };
 
 const goBackToCategories = () => {
   selectedCategory.value = null;
   selectedSubcategory.value = "all";
   currentPage.value = 1;
+
+  searchQuery.value = "";
+  isSearching.value = false;
+
+  // Navigate back to categories page
+  // router.push("/categories").catch((err) => {
+  //   console.log("Navigation to /categories failed, trying alternative routes");
+  //   // Fallback routes if /categories doesn't exist
+  //   router.push("/").catch(() => {
+  //     console.error("Failed to navigate anywhere");
+  //   });
+  // });
 };
 
 const openPlace = (place) => {
@@ -685,10 +788,24 @@ const getPriceColor = (price) => {
   return colors[price] || "grey";
 };
 
-// Watch for filter changes to reset pagination
 watch([ratingFilter, priceFilter, distanceFilter, selectedSubcategory], () => {
   currentPage.value = 1;
 });
+
+watch(
+  () => route.params.category,
+  (newCategory) => {
+    console.log("Route category changed:", newCategory);
+    if (newCategory) {
+      const category = categories.value.find((c) => c.value === newCategory);
+      if (category) {
+        selectedCategory.value = category;
+      }
+    } else {
+      selectedCategory.value = null;
+    }
+  }
+);
 </script>
 
 <style scoped>
@@ -807,6 +924,10 @@ watch([ratingFilter, priceFilter, distanceFilter, selectedSubcategory], () => {
 }
 
 @media (max-width: 960px) {
+  .category-icon {
+    font-size: 3rem;
+  }
+
   .category-emoji {
     font-size: 2.5rem;
   }
