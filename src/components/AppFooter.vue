@@ -47,7 +47,9 @@
           </div>
         </v-col>
 
-        <v-col cols="12" sm="6" md="2" class="mb-4">
+        <v-col cols="12" md="8" class="d-md-none"> </v-col>
+
+        <v-col cols="12" sm="6" md="2" class="mb-4 d-none d-md-block">
           <h3 class="text-subtitle-1 font-weight-bold mb-3">Explore</h3>
           <div class="d-flex flex-column">
             <v-btn
@@ -85,7 +87,7 @@
           </div>
         </v-col>
 
-        <v-col cols="12" sm="6" md="2" class="mb-4">
+        <v-col cols="12" sm="6" md="2" class="mb-4 d-none d-md-block">
           <h3 class="text-subtitle-1 font-weight-bold mb-3">Categories</h3>
           <div class="d-flex flex-column">
             <v-btn
@@ -131,7 +133,7 @@
           </div>
         </v-col>
 
-        <v-col cols="12" sm="6" md="2" class="mb-4">
+        <v-col cols="12" sm="6" md="2" class="mb-4 d-none d-md-block">
           <h3 class="text-subtitle-1 font-weight-bold mb-3">Visit Siquijor</h3>
           <div class="d-flex flex-column">
             <v-btn
@@ -169,7 +171,7 @@
           </div>
         </v-col>
 
-        <v-col cols="12" sm="6" md="2" class="mb-4">
+        <v-col cols="12" sm="6" md="2" class="mb-4 d-none d-md-block">
           <h3 class="text-subtitle-1 font-weight-bold mb-3">Support</h3>
           <div class="d-flex flex-column">
             <v-btn
@@ -265,5 +267,25 @@ const navigateTo = (path) => {
 .v-btn--variant-text:hover {
   color: rgba(255, 255, 255, 1) !important;
   background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.mobile-nav-sections {
+  max-width: 100%;
+}
+
+.v-chip {
+  color: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.v-chip:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 1) !important;
+}
+
+@media (max-width: 959px) {
+  .mobile-nav-sections {
+    padding: 0;
+  }
 }
 </style>

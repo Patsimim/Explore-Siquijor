@@ -748,14 +748,7 @@ const goBackToCategories = () => {
   searchQuery.value = "";
   isSearching.value = false;
 
-  // Navigate back to categories page
-  // router.push("/categories").catch((err) => {
-  //   console.log("Navigation to /categories failed, trying alternative routes");
-  //   // Fallback routes if /categories doesn't exist
-  //   router.push("/").catch(() => {
-  //     console.error("Failed to navigate anywhere");
-  //   });
-  // });
+  router.push("/");
 };
 
 const openPlace = (place) => {

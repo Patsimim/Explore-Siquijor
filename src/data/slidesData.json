@@ -1,0 +1,52 @@
+{
+  "slides": [
+    {
+      "id": 1,
+      "title": "Cambugahay Falls",
+      "image": "/images/siquijor/cambugahay-falls.jpg",
+      "location": "Lazi, Siquijor",
+      "color": "indigo",
+      "featured": true
+    },
+    {
+      "id": 2,
+      "title": "Salagdoong Beach",
+      "image": "/images/siquijor/salagdoong-beach.jpg",
+      "location": "Maria, Siquijor",
+      "color": "warning",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "Lazi Church",
+      "image": "/images/siquijor/lazi-church.jpg",
+      "location": "Lazi, Siquijor",
+      "color": "pink darken-2",
+      "featured": true
+    },
+    {
+      "id": 4,
+      "title": "Balete Tree",
+      "image": "/images/siquijor/balete-tree.jpg",
+      "location": "Lazi, Siquijor",
+      "color": "red lighten-1",
+      "featured": true
+    },
+    {
+      "id": 5,
+      "title": "Kagusuan Beach",
+      "image": "/images/siquijor/kagusuan-beach.jpg",
+      "location": "Siquijor, Siquijor",
+      "color": "deep-purple accent-4",
+      "featured": true
+    },
+    {
+      "id": 6,
+      "title": "Lugnason Falls",
+      "image": "/images/siquijor/lugnason-falls.jpg",
+      "location": "San Juan, Siquijor",
+      "color": "teal darken-2",
+      "featured": true
+    }
+  ]
+}
