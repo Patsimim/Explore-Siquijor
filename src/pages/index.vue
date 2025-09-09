@@ -71,12 +71,77 @@
       </v-col>
     </v-row>
   </v-container>
+
+  <FloatingChatBot
+    bot-name="Event Assistant"
+    :is-online="true"
+    :response-handler="handleChatMessage"
+    :external-notifications="true"
+  />
 </template>
 
 <script setup>
+import { ref } from "vue";
 import ItemCard from "@/components/ItemCard.vue";
+import FloatingChatBot from "../components/FloatingChatBor.vue";
 import itemData from "../data/itemData.json";
 import slidesData from "../data/slidesData.json";
+
+const handleChatMessage = async (userMessage) => {
+  const message = userMessage.toLowerCase();
+  await new Promise((resolve) => setTimeout(resolve, 500));
+
+  if (message.includes("music") || message.includes("concert")) {
+    const musicEvents = itemData.data.filter(
+      (event) =>
+        event.category?.toLowerCase().includes("music") ||
+        event.title?.toLowerCase().includes("concert")
+    );
+
+    if (musicEvents.length > 0) {
+      return `I found ${musicEvents.length} music events! Check out "${musicEvents[0].title}" - it looks amazing!`;
+    }
+    return "Let me help you find some great music events happening soon!";
+  }
+
+  if (message.includes("food") || message.includes("restaurant")) {
+    return "Looking for food events? I can recommend some fantastic culinary experiences and restaurant showcases!";
+  }
+
+  if (message.includes("art") || message.includes("gallery")) {
+    return "Art enthusiast? There are some wonderful gallery exhibitions and art shows coming up that might interest you!";
+  }
+
+  if (message.includes("location") || message.includes("where")) {
+    return "Most of our events are located in the city center and popular venues. Would you like me to help you find events in a specific area?";
+  }
+
+  if (
+    message.includes("price") ||
+    message.includes("cost") ||
+    message.includes("ticket")
+  ) {
+    return "Event prices vary depending on the type and venue. Would you like me to help you find events within a specific budget range?";
+  }
+
+  if (
+    message.includes("date") ||
+    message.includes("when") ||
+    message.includes("time")
+  ) {
+    return "I can help you find events happening today, this weekend, or on specific dates. When are you looking to attend?";
+  }
+
+  if (message.includes("recommend") || message.includes("suggest")) {
+    const randomEvent =
+      itemData.data[Math.floor(Math.random() * itemData.data.length)];
+    return `I'd recommend "${randomEvent.title}"! It's happening ${
+      randomEvent.location || "at a great venue"
+    } and looks like it'll be fantastic.`;
+  }
+
+  return "I'm here to help you discover amazing events! You can ask me about music, food, art, locations, dates, or just ask for recommendations!";
+};
 </script>
 
 <style scoped>
@@ -198,7 +263,7 @@ import slidesData from "../data/slidesData.json";
   }
 
   .moving-slides {
-    animation-duration: 15s; /* Faster on mobile */
+    animation-duration: 15s;
   }
 
   .slide-high,
