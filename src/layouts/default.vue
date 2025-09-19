@@ -56,10 +56,17 @@
         Map
       </v-btn>
 
-      <v-btn variant="text" @click="navigateTo('/profile')" class="mx-1">
-        <v-icon icon="mdi-account" class="mr-1"></v-icon>
-      </v-btn>
+      <!-- Replace the simple user button with UserMenu component -->
+      <UserMenu
+        :is-logged-in="isLoggedIn"
+        :user="user"
+        @navigate="navigateTo"
+        @login="openLoginModal"
+        @register="openRegisterModal"
+        @logout="logout"
+      />
 
+      <!-- Optional: Add Spot button (uncommented if needed) -->
       <!-- <v-btn variant="elevated" @click="navigateTo('/add-spot')" class="ml-2">
         <v-icon icon="mdi-plus" class="mr-1"></v-icon>
         Add Spot
@@ -193,7 +200,7 @@
 import { ref } from "vue";
 import { useDisplay } from "vuetify";
 import { useRouter } from "vue-router";
-
+import UserMenu from "@/components/UserMenu.vue";
 const router = useRouter();
 const { mobile } = useDisplay();
 
@@ -204,7 +211,10 @@ const showMobileMenu = ref(false);
 const isLoggedIn = ref(true);
 const user = ref({
   name: "John Doe",
-  avatar: "https://via.placeholder.com/32",
+  avatar: "https://via.placeholder.com/48",
+  savedCount: 12,
+  reviewCount: 8,
+  photoCount: 24,
 });
 
 // Categories mock data
@@ -248,6 +258,15 @@ const openRegisterModal = () => {
 const logout = () => {
   isLoggedIn.value = false;
   showMobileMenu.value = false;
+
+  user.value = {
+    name: "Guest User",
+    avatar: "https://via.placeholder.com/48",
+    savedCount: 0,
+    reviewCount: 0,
+    photoCount: 0,
+  };
   console.log("User logged out");
+  navigateTo("/");
 };
 </script>
